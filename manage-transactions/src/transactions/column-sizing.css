@@ -1,0 +1,61 @@
+/* Shared table behaviour; no page shell or theme dependency. */
+.transaction-table--resizable .column-heading-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.transaction-table--resizable .sort-indicator {
+  flex-shrink: 0;
+}
+.transaction-table--resizable .table-cell-content {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.transaction-table--resizable
+  :is(.cell-amount, .cell-exceptionStatus)
+  .table-cell-content {
+  white-space: nowrap;
+}
+.transaction-table--resizable th {
+  overflow: hidden;
+}
+.transaction-table--resizable .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  z-index: 4;
+}
+.transaction-table--resizable .column-resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 12px;
+  bottom: 10px;
+  width: 2px;
+  background: #9ba79c;
+  border-radius: 2px;
+}
+.transaction-table--resizable
+  .column-resize-handle:is(:hover, :focus-visible, .is-resizing)::after {
+  background: #087c45;
+  width: 3px;
+}
+.transaction-table--resizable .column-resize-handle:focus-visible {
+  outline: 2px solid #087c45;
+  outline-offset: -2px;
+}
+.transaction-table--resizable:has(.is-resizing) {
+  user-select: none;
+  cursor: col-resize;
+}
+.transaction-table--resizable.transaction-table--inline th :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}

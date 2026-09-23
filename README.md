@@ -9,6 +9,10 @@ Learning new infrastructure tooling in isolation is slow when there is no runnab
 
 ## Getting Started
 
+### Reusable transactions UI
+
+The [Manage Transactions module](manage-transactions/README.md) includes a portable React component and an [18-task work-machine agent guide](manage-transactions/AGENT_START_HERE.md). It is a standalone UI reference; no company API client, screenshots or production data are included.
+
 ### Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) — for GCP emulation

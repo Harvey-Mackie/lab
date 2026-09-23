@@ -1,0 +1,55 @@
+/* Low-specificity defaults keep the control portable and allow host styling. */
+:where(.date-condition) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+:where(.date-condition legend) {
+  padding: 0;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+:where(.date-condition-field) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+:where(.date-condition-inputs) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+:where(.date-condition-inputs > label) {
+  flex: 1;
+}
+:where(.date-condition input, .date-condition select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+}
+:where(.date-condition-checkbox) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:where(.date-condition input[type="checkbox"]) {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+}
+:where(.date-condition-help, .date-condition-error) {
+  margin: 0;
+  line-height: 1.5;
+}
+:where(.date-condition-error) {
+  color: #a33136;
+}
+:where(.date-condition :focus-visible) {
+  outline: 3px solid #087443;
+  outline-offset: 2px;
+}

@@ -1,0 +1,137 @@
+.manage-transactions .table-customization {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-width: 0;
+}
+.manage-transactions .table-customization-current {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #4a5c4c;
+}
+.manage-transactions .table-customization-current small {
+  display: block;
+  color: #8a6118;
+}
+.manage-transactions .table-customization-dialog {
+  width: 560px;
+}
+.manage-transactions .table-customization-dialog header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.manage-transactions .table-customization-dialog section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.manage-transactions .table-customization-dialog h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.manage-transactions .table-customization-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.manage-transactions .table-customization-option p {
+  margin: 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.manage-transactions .table-customization-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.manage-transactions .table-customization-help {
+  color: var(--muted);
+  font-size: 12px;
+}
+.manage-transactions .table-customization-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.manage-transactions .table-customization-form > button {
+  justify-self: start;
+}
+.manage-transactions .table-customization-fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.manage-transactions .table-view-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: white;
+  border: 1px solid #acb8ad;
+  text-align: left;
+}
+.manage-transactions .table-view-picker-trigger strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.manage-transactions .table-view-picker-popover {
+  position: fixed;
+  inset: auto;
+  width: 330px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid #b7c7b6;
+  border-radius: 6px;
+  box-shadow: 0 12px 36px #142b2429;
+  background: white;
+  color: #26352a;
+}
+.manage-transactions .table-view-picker-popover label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.manage-transactions .table-view-picker-popover input {
+  width: 100%;
+}
+.manage-transactions .table-view-picker-results {
+  max-height: 250px;
+  margin-top: 8px;
+  overflow: auto;
+}
+.manage-transactions .table-view-picker-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  border-radius: 3px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.manage-transactions
+  .table-view-picker-option:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #edf4e8;
+}
+@media (max-width: 650px) {
+  .manage-transactions .table-customization {
+    justify-content: space-between;
+    gap: 10px;
+  }
+}

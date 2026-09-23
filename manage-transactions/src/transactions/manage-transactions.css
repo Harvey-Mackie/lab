@@ -1,0 +1,483 @@
+/* ponytail: one scoped stylesheet; no application reset or design-system dependency. */
+.manage-transactions {
+  --green: #087c45;
+  --muted: #5f6c61;
+  --line: #d6ded5;
+  --red: #a83d46;
+  min-width: 0;
+  color: #26352a;
+  font:
+    14px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+}
+
+.manage-transactions *,
+.manage-transactions *::before,
+.manage-transactions *::after {
+  box-sizing: border-box;
+}
+
+.manage-transactions :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.manage-transactions :where(button) {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.manage-transactions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.manage-transactions :focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.manage-transactions :where(input:not([type="checkbox"]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid #acb8ad;
+  border-radius: 4px;
+  background: white;
+}
+
+.manage-transactions input[type="checkbox"] {
+  appearance: auto;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.manage-transactions input[type="checkbox"]::after {
+  display: none;
+}
+
+.manage-transactions svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.manage-transactions h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.manage-transactions .readonly-page-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.manage-transactions .readonly-page-header > span {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.manage-transactions .readonly-note {
+  margin: 6px 0 18px;
+  color: var(--muted);
+}
+
+.manage-transactions .partial-result-warning {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #aa781c;
+  border-radius: 4px;
+  background: #fff8df;
+  color: #704c0d;
+}
+.manage-transactions .partial-result-warning p {
+  margin: 4px 0 8px;
+}
+
+.manage-transactions
+  :is(
+    .selection-bar,
+    .view-bar,
+    .view-actions,
+    .baseline-filter-summary,
+    .filter-chips,
+    .readonly-footer,
+    .view-share-actions,
+    .view-feedback,
+    .undo-view
+  ) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manage-transactions .selection-bar {
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #edf3ec;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.manage-transactions .selection-summary {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.manage-transactions .selection-summary small {
+  display: block;
+  color: var(--muted);
+}
+
+.manage-transactions .table-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fcfcfa;
+}
+
+.manage-transactions .table-scroll {
+  position: relative;
+  overflow: auto;
+  max-height: 65vh;
+  min-height: 180px;
+  scrollbar-width: thin;
+}
+
+.manage-transactions .transaction-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.manage-transactions .transaction-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 8px 6px;
+  vertical-align: top;
+  font-weight: 600;
+  color: #29392c;
+  background: #dedfdd;
+}
+
+.manage-transactions .transaction-table td {
+  padding: 10px 8px;
+  color: var(--red);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.manage-transactions .transaction-table tbody tr:nth-child(odd) td {
+  background: #fcfcf9;
+}
+
+.manage-transactions .transaction-table tbody tr:nth-child(even) td {
+  background: #e9eae7;
+}
+
+.manage-transactions .transaction-table tbody tr:hover td {
+  background: #f1f3d9;
+}
+
+.manage-transactions .transaction-table tbody tr.is-selected td {
+  background: #e2efe4;
+}
+
+.manage-transactions .column-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+}
+
+.manage-transactions .sort-indicator {
+  color: #526550;
+  opacity: 0;
+}
+
+.manage-transactions
+  :is(.column-heading:hover, .column-heading:focus-visible)
+  .sort-indicator,
+.manage-transactions .sort-indicator.is-active {
+  opacity: 1;
+}
+
+.manage-transactions .cell-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.manage-transactions .transaction-reference {
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.manage-transactions .status {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.manage-transactions .status--resolved {
+  color: #247246;
+}
+.manage-transactions .status--new {
+  color: #775723;
+}
+.manage-transactions .status--pending_review {
+  color: #754582;
+}
+
+.manage-transactions
+  :is(.column-amount-range, .view-selector, .column-picker label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manage-transactions .view-bar {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.manage-transactions .view-selector select {
+  max-width: 230px;
+  height: auto;
+  font-size: inherit;
+}
+
+.manage-transactions
+  :is(.view-context, .filter-help, .readonly-footer, .saved-view-row small) {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.manage-transactions .view-actions {
+  margin-left: auto;
+}
+
+.manage-transactions
+  :is(
+    .primary-button,
+    .secondary-button,
+    .saved-view-row > button,
+    .column-picker button
+  ) {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #b4c6b5;
+  border-radius: 4px;
+  background: white;
+  color: #075f35;
+}
+
+.manage-transactions .primary-button {
+  background: #087c45;
+  border-color: #087c45;
+  color: white;
+}
+
+.manage-transactions :is(.icon-button, .view-feedback button) {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.manage-transactions
+  :is(.text-button, .baseline-filter-summary > button, .undo-view button) {
+  min-height: 36px;
+  color: #075f35;
+  text-decoration: underline;
+}
+
+.manage-transactions .baseline-filter-summary {
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+.manage-transactions .filter-chips > button {
+  padding: 6px 10px;
+  border: 1px solid #bed0bf;
+  background: #eef5ea;
+  color: #21562f;
+  text-align: left;
+}
+
+.manage-transactions
+  :is(.view-feedback, .view-save-summary, .import-preview, .undo-view) {
+  margin: 12px 0;
+  padding: 12px;
+  background: #edf4e8;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.manage-transactions .view-feedback button {
+  margin-left: auto;
+}
+.manage-transactions .undo-view {
+  background: #fff9dc;
+}
+
+.manage-transactions .app-dialog {
+  width: 500px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  color: #26352a;
+  background: white;
+  border: 1px solid #bdcbbb;
+  border-radius: 8px;
+  box-shadow: 0 16px 64px #0c241c33;
+  font: inherit;
+}
+
+.manage-transactions .app-dialog::backdrop {
+  background: #15261970;
+}
+.manage-transactions .views-dialog {
+  width: 690px;
+}
+
+.manage-transactions .app-dialog :is(header, footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manage-transactions .app-dialog header {
+  justify-content: space-between;
+}
+.manage-transactions .app-dialog h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.manage-transactions .app-dialog footer {
+  justify-content: flex-end;
+  padding-top: 20px;
+}
+.manage-transactions .app-dialog p {
+  line-height: 1.5;
+}
+
+.manage-transactions :is(.stacked-field, .view-import) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manage-transactions .view-import {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+}
+
+.manage-transactions .view-import textarea {
+  width: 100%;
+  resize: vertical;
+}
+.manage-transactions .view-import > button {
+  align-self: flex-start;
+}
+.manage-transactions .view-import h3 {
+  margin: 0;
+}
+
+.manage-transactions :is(.saved-view-list, .column-picker) {
+  max-height: 390px;
+  overflow: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.manage-transactions :is(.saved-view-row, .column-picker li) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.manage-transactions :is(.saved-view-row > div, .column-picker label) {
+  flex: 1;
+  min-width: 140px;
+}
+
+.manage-transactions .saved-view-row > div {
+  display: grid;
+}
+.manage-transactions .saved-view-row strong {
+  overflow-wrap: anywhere;
+}
+.manage-transactions .column-picker li > div {
+  display: flex;
+  gap: 6px;
+}
+.manage-transactions .column-picker button {
+  width: 36px;
+  padding: 0;
+}
+
+.manage-transactions :is(.readonly-state, .empty-state) {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.manage-transactions .empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.manage-transactions .readonly-footer {
+  padding: 12px 0;
+  justify-content: space-between;
+}
+.manage-transactions
+  :is(.form-error, .filter-error, .readonly-state[role="alert"]) {
+  color: #a33136;
+}
+
+@media (max-width: 650px) {
+  .manage-transactions .view-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .manage-transactions .view-selector {
+    flex-wrap: wrap;
+  }
+  .manage-transactions .app-dialog {
+    padding: 16px;
+  }
+}
